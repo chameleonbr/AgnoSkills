@@ -3,6 +3,11 @@ from agno.agent import Agent
 from agno.models.openrouter import OpenRouter
 from agno.tools.mcp import MCPTools
 from agno.tools.yfinance import YFinanceTools
+from agno.tools.wikipedia import WikipediaTools
+from agno.tools.visualization import VisualizationTools
+from agno.tools.python import PythonTools
+from agno.tools.pandas import PandasTools
+
 from agno.skills import Skills, LocalSkills
 from dotenv import load_dotenv
 from agno.db.sqlite import SqliteDb
@@ -21,12 +26,13 @@ load_dotenv()
 db = SqliteDb(db_file="tmp/agent.db")
 
 # 2. Configurar e Inicializar o Agente
+
 agent = Agent(
-    model=OpenRouter(id="gpt-5-mini"),
+    model=OpenRouter(id="openai/gpt-5-mini"),
     name="Analista de Mercado",
     db=db,
     session_id="chat_history",
-    description="Você é um analista de mercado que irá analisar o mercado de ações.",
+    description="Você é um analista de mercado que irá analisar o mercado de ações. Antes de executar qualquer ação ou pesquisa, você deve analisar se há alguma skill que possa te ajudar.",
     # 'skills' carrega o conhecimento modular baseado na especificação.
     # O agente ganha automaticamente as ferramentas:
     # - get_skill_instructions(skill_name)
@@ -36,12 +42,13 @@ agent = Agent(
         loaders=[LocalSkills("./skills")]
     ),
     # 'tools' fornece as capacidades de execução remota de funções
-    tools=[YFinanceTools()],
+    tools=[YFinanceTools(all=True), WikipediaTools(all=True),VisualizationTools(output_dir="my_charts"),PythonTools(),PandasTools()],
     markdown=True,
     debug_mode=True,
-    add_history_to_context=True
+    add_history_to_context=True,
+    stream=False
 )
 
     # 3. Interação com o Agente
-agent_os = AgentOS(agents=[agent])
+agent_os = AgentOS(agents=[agent], tracing=True, enable_mcp_server=True, a2a_interface=True, )
 app = agent_os.get_app()

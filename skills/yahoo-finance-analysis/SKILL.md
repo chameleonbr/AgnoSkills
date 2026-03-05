@@ -1,11 +1,15 @@
 ---
 name: yahoo-finance-analysis
-description: Guidelines for analyzing financial data, comparing stocks, and applying evaluation strategies.
+description: Guidelines for searching, analyzing financial data, comparing stocks, and applying evaluation strategies.
 ---
 
 # Yahoo Finance Analysis
 
 This skill provides the agent with a framework for analyzing market data and formulating investment strategies based on data retrieved from financial tools.
+
+## Search Stock Guidelines
+
+When search about brazilian stocks, use .SA suffix. For example, if you want to search about Petrobras, use PETR4.SA. If you want to search about Vale, use VALE3.SA.
 
 ## Analytical Guidelines
 
